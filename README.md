@@ -1,4 +1,4 @@
-# GridWatch GH – Backend API ⚡
+# GridWatch GH – Backend API
 
 **Community Power Outage Log & Backup Planner** — CS3139 Web Technologies, End of Semester Project (Question 1)
 
@@ -14,13 +14,12 @@ This repository is the **REST API** built with **Node.js (Express)** and **Postg
 
 | Part | Link |
 |------|------|
-| Frontend (GitHub Pages) | https://YOUR-GITHUB-USERNAME.github.io/gridwatch-frontend/ |
-| Backend API (Render) | https://gridwatch-backend.onrender.com |
-| API health check | https://gridwatch-backend.onrender.com/api/health |
-| Frontend repository | https://github.com/YOUR-GITHUB-USERNAME/gridwatch-frontend |
-| Backend repository | https://github.com/YOUR-GITHUB-USERNAME/gridwatch-backend |
+| Frontend (GitHub Pages) | https://agyenfrempong.github.io/gridwatch-frontend/ |
+| Backend API (Render) | https://gridwatch-backend-jwfq.onrender.com |
+| API health check | https://gridwatch-backend-jwfq.onrender.com/api/health |
+| Frontend repository | https://github.com/agyenfrempong/gridwatch-frontend |
+| Backend repository | https://github.com/agyenfrempong/gridwatch-backend |
 
-> The backend runs on Render's free plan, which sleeps when idle. The first request can take up to a minute while it wakes up.
 
 ## Login Details
 
@@ -97,7 +96,7 @@ Tables are created automatically when the server starts, and starter data (admin
 Requirements: Node.js 18+ and PostgreSQL.
 
 ```bash
-git clone https://github.com/YOUR-GITHUB-USERNAME/gridwatch-backend.git
+git clone https://github.com/agyenfrempong/gridwatch-backend.git
 cd gridwatch-backend
 npm install
 
@@ -119,7 +118,7 @@ Then run the frontend (see the frontend README). When the frontend is opened on 
 | DATABASE_URL | postgres://postgres:postgres@localhost:5432/gridwatch | PostgreSQL connection |
 | JWT_SECRET | any long random string | Signs login tokens |
 | PORT | 5000 | Port (Render sets this automatically) |
-| CORS_ORIGIN | * or https://YOUR-GITHUB-USERNAME.github.io | Allowed frontend origin(s) |
+| CORS_ORIGIN | * or https://agyenfrempong.github.io | Allowed frontend origin(s) |
 
 ## Deploying on Render
 
@@ -130,11 +129,17 @@ Then run the frontend (see the frontend README). When the frontend is opened on 
 
 ## AI Accountability & Attribution Log
 
-| AI tool | What it was used for | What I modified / verified myself |
-|---------|----------------------|-----------------------------------|
-| Claude (Anthropic) | Scaffolding the Express server structure, route files and SQL schema | Tested every endpoint (login, reports, filters, confirmations, bookmarks, admin routes) and checked that normal users are blocked from admin routes |
-| Claude (Anthropic) | Debugging and explaining SQL queries (area summary, "active outage areas" metric) | Checked the metric results against the data in the database |
-| Claude (Anthropic) | Deployment steps for Render (PostgreSQL + Web Service) | Set up the Render database and service and the environment variables myself |
+**AI tool used:** Claude (Anthropic)
+
+| What AI was used for | What I modified / verified myself |
+|---|---|
+| Assisted generation for the backend (Express routes, JWT authentication, role-based access, PostgreSQL schema) | Tested every feature on the live site: registering, logging in, editing my profile, posting/editing/deleting reports, confirmations, bookmarks and the area summary |
+| Code generation for the frontend pages (CSS JavaScript API calls) | Wrote HTML ,tested every page on my laptop and on my phone, including the mobile menu, search and all filters (area, status, recency, verified) |
+| Seed data (admin account, test user, safety tips, sample reports) | Checked that normal users are blocked from the admin page, then tested every admin action: verifying and removing reports, publishing and editing advisories, adding tips, viewing users and metrics |
+| | Set up the Render web service: build/start commands, Node runtime and environment variables (database URL, my own JWT secret, CORS) |
+| | Updated `js/config.js` so the frontend points to my actual Render backend URL |
+| | Turned on GitHub Pages to publish the frontend |
+| | Reviewed and edited the README files |
 
 **Personal reflection:**
-_WRITE 2–3 SENTENCES IN YOUR OWN WORDS about a bug or design choice you worked through yourself._
+When I deployed the backend, Render gave it the address gridwatch-backend-jwfq.onrender.com instead of the gridwatch-backend.onrender.com I expected, so the frontend on GitHub Pages was still calling the old address and the site could not load any data. I fixed it by updating the LIVE_API link in js/config.js to the new Render URL, and after that the reports, tips and advisories loaded straight away. This showed me that the frontend and backend are separate apps that only connect through the API URL, so that link has to be exactly right after every deployment.
